@@ -1,0 +1,28 @@
+{% extends "blog/base.html" %}
+{% block title %}Enviar Mensaje — MiBlog{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1><i class="fas fa-paper-plane me-2"></i>Enviar Mensaje</h1></div></div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="form-card">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="text-danger mt-1" style="font-size:0.85rem;">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <hr class="divider">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i>Enviar</button>
+                        <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

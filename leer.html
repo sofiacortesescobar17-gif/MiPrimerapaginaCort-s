@@ -1,0 +1,39 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ mensaje.asunto }} — MiBlog{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1><i class="fas fa-envelope-open me-2"></i>{{ mensaje.asunto }}</h1></div></div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="form-card">
+                <div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
+                    <div>
+                        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted);">De</div>
+                        <strong>{{ mensaje.remitente.username }}</strong>
+                    </div>
+                    <div>
+                        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted);">Para</div>
+                        <strong>{{ mensaje.destinatario.username }}</strong>
+                    </div>
+                    <div>
+                        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted);">Fecha</div>
+                        <span>{{ mensaje.fecha|date:"d/m/Y H:i" }}</span>
+                    </div>
+                </div>
+                <hr class="divider">
+                <div style="line-height:1.9;">{{ mensaje.cuerpo|linebreaks }}</div>
+                <hr class="divider">
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-secondary">← Volver</a>
+                    {% if mensaje.destinatario == user or mensaje.remitente == user %}
+                    <a href="{% url 'eliminar_mensaje' mensaje.pk %}" class="btn btn-outline-danger btn-sm"><i class="fas fa-trash me-1"></i>Eliminar</a>
+                    {% endif %}
+                    {% if mensaje.remitente != user %}
+                    <a href="{% url 'enviar_mensaje' %}" class="btn btn-primary btn-sm"><i class="fas fa-reply me-1"></i>Responder</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

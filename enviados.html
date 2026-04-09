@@ -1,0 +1,29 @@
+{% extends "blog/base.html" %}
+{% block title %}Mensajes enviados — MiBlog{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1><i class="fas fa-paper-plane me-2"></i>Mensajes enviados</h1></div></div>
+<div class="container">
+    <div class="d-flex gap-2 mb-4">
+        <a href="{% url 'bandeja_entrada' %}" class="btn btn-outline-secondary btn-sm"><i class="fas fa-inbox me-1"></i>Recibidos</a>
+        <a href="{% url 'enviados' %}" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i>Enviados</a>
+    </div>
+    {% if mensajes %}
+    <div class="list-group" style="border-radius:0;">
+        {% for msg in mensajes %}
+        <a href="{% url 'leer_mensaje' msg.pk %}" class="list-group-item list-group-item-action" style="border-radius:0; border-color:var(--border);">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <strong>Para: {{ msg.destinatario.username }}</strong>
+                    <span class="text-muted ms-2" style="font-size:0.9rem;">{{ msg.asunto }}</span>
+                </div>
+                <small class="text-muted">{{ msg.fecha|date:"d/m/Y H:i" }}</small>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-content"><i class="fas fa-paper-plane"></i><p>No enviaste mensajes todavía.</p>
+    <a href="{% url 'enviar_mensaje' %}" class="btn btn-primary">Enviar mensaje</a></div>
+    {% endif %}
+</div>
+{% endblock %}
